@@ -1,0 +1,696 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff4f87;
+    --pink-light: #ff9fbd;
+    --purple: #9b6cff;
+    --text: #fff;
+    --muted: rgba(255,255,255,0.75);
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    background: #160c20;
+}
+
+/* Background */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,79,135,.35), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(155,108,255,.3), transparent 30%),
+        linear-gradient(135deg, #180b20, #32102d, #160c20);
+
+    z-index: -5;
+}
+
+.background::before,
+.background::after {
+    content: "";
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    animation: moveGlow 8s infinite alternate ease-in-out;
+}
+
+.background::before {
+    background: rgba(255,50,120,.18);
+    left: -200px;
+    top: -150px;
+}
+
+.background::after {
+    background: rgba(130,80,255,.15);
+    right: -200px;
+    bottom: -150px;
+}
+
+@keyframes moveGlow {
+
+    from {
+        transform: translate(0,0) scale(1);
+    }
+
+    to {
+        transform: translate(100px,60px) scale(1.2);
+    }
+}
+
+/* Particles */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+
+    color: rgba(255,255,255,.5);
+
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+
+    from {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    85% {
+        opacity: .8;
+    }
+
+    to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Music */
+
+.music-btn {
+    position: fixed;
+
+    top: 25px;
+    right: 25px;
+
+    z-index: 20;
+
+    padding: 12px 18px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    background: rgba(255,255,255,.1);
+
+    backdrop-filter: blur(15px);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,.2);
+}
+
+/* Progress */
+
+.progress {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: rgba(255,255,255,.08);
+
+    z-index: 30;
+}
+
+#progressBar {
+    display: block;
+
+    width: 14%;
+    height: 100%;
+
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+
+    transition: width .6s ease;
+}
+
+/* Screens */
+
+main {
+    width: 100vw;
+    height: 100vh;
+}
+
+.screen {
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+
+    animation: screenIn .8s ease;
+}
+
+@keyframes screenIn {
+
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.content {
+    width: min(850px, 92%);
+    position: relative;
+    z-index: 5;
+}
+
+.small-title {
+    font-size: 13px;
+    letter-spacing: 5px;
+
+    color: var(--pink-light);
+
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 76px);
+
+    line-height: 1.08;
+
+    font-weight: 600;
+
+    margin-bottom: 25px;
+}
+
+h1 span,
+.big-message span {
+    color: var(--pink-light);
+
+    font-family: "Dancing Script", cursive;
+
+    font-weight: 700;
+}
+
+.subtitle {
+    max-width: 650px;
+
+    margin: 0 auto 28px;
+
+    color: var(--muted);
+
+    font-size: clamp(15px, 2vw, 19px);
+
+    line-height: 1.8;
+}
+
+/* Emoji */
+
+.big-emoji {
+    font-size: 75px;
+
+    margin-bottom: 20px;
+
+    filter: drop-shadow(0 10px 25px rgba(255,80,140,.3));
+}
+
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+    0%,100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+}
+
+/* Buttons */
+
+.main-btn,
+.restart-btn {
+
+    border: 0;
+
+    padding: 16px 28px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        var(--pink),
+        var(--purple)
+    );
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 35px rgba(255,70,130,.25);
+
+    transition: .3s;
+}
+
+.main-btn span {
+    margin-left: 10px;
+}
+
+.main-btn:hover,
+.restart-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+/* Memory */
+
+.memory-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 15px;
+
+    margin: 35px auto;
+
+    max-width: 700px;
+}
+
+.memory {
+
+    padding: 22px 10px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.07);
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    backdrop-filter: blur(15px);
+
+    transition: .4s;
+}
+
+.memory:hover {
+    transform: translateY(-8px);
+
+    background: rgba(255,255,255,.12);
+}
+
+.memory span {
+    font-size: 30px;
+}
+
+.memory p {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+/* Dramatic */
+
+.dramatic-text {
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: clamp(40px,7vw,70px);
+
+    color: var(--pink-light);
+
+    margin: 25px 0;
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* Proposal */
+
+.proposal-card {
+
+    width: min(650px, 95%);
+
+    padding: 55px 35px;
+
+    border-radius: 35px;
+
+    background: rgba(255,255,255,.08);
+
+    border: 1px solid rgba(255,255,255,.16);
+
+    backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.35);
+
+    animation: cardFloat 4s infinite ease-in-out;
+}
+
+@keyframes cardFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.heart-ring {
+
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+
+    background: rgba(255,79,135,.12);
+
+    border: 1px solid rgba(255,120,160,.3);
+
+    font-size: 50px;
+
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+}
+
+.divider {
+
+    width: 80px;
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        transparent
+    );
+}
+
+.question {
+
+    font-size: 22px;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.soft-text {
+
+    color: rgba(255,255,255,.6);
+
+    font-size: 14px;
+}
+
+.answer-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+}
+
+.yes-btn,
+.think-btn {
+
+    border: 0;
+
+    padding: 15px 30px;
+
+    border-radius: 50px;
+
+    font-family: inherit;
+
+    font-weight: 600;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.yes-btn {
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ff4f87,
+        #ff77a4
+    );
+
+    box-shadow: 0 10px 30px rgba(255,70,130,.3);
+}
+
+.think-btn {
+
+    color: white;
+
+    background: rgba(255,255,255,.1);
+
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.yes-btn:hover,
+.think-btn:hover {
+
+    transform: translateY(-4px) scale(1.04);
+}
+
+/* Celebration */
+
+.celebration-content {
+    width: min(750px,92%);
+}
+
+.celebration-emoji {
+
+    font-size: 80px;
+
+    animation:
+        floating 2s infinite,
+        celebrationGlow 2s infinite;
+}
+
+@keyframes celebrationGlow {
+
+    50% {
+        filter: drop-shadow(
+            0 0 35px rgba(255,80,150,.8)
+        );
+    }
+}
+
+.big-message {
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: clamp(38px,7vw,70px);
+
+    margin-bottom: 20px;
+}
+
+.status {
+
+    display: inline-flex;
+
+    gap: 15px;
+
+    align-items: center;
+
+    padding: 14px 25px;
+
+    margin: 20px 0;
+
+    border-radius: 50px;
+
+    background: rgba(255,255,255,.08);
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    color: rgba(255,255,255,.85);
+}
+
+/* Confetti */
+
+.confetti-piece {
+
+    position: fixed;
+
+    top: -20px;
+
+    width: 10px;
+    height: 15px;
+
+    z-index: 50;
+
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:650px) {
+
+    .music-btn span {
+        display: none;
+    }
+
+    .music-btn {
+        padding: 12px;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .proposal-card {
+        padding: 40px 22px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+
+    .big-emoji {
+        font-size: 60px;
+    }
+}
+
+@media(max-height:700px) {
+
+    .big-emoji {
+        font-size: 45px;
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .proposal-card {
+        padding: 25px 20px;
+    }
+}

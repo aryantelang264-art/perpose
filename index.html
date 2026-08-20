@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Question 💗</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Particles -->
+    <div id="particles"></div>
+
+    <!-- Music -->
+    <audio id="music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn">
+        🎵 <span>Music</span>
+    </button>
+
+    <!-- Progress -->
+    <div class="progress">
+        <span id="progressBar"></span>
+    </div>
+
+    <main>
+
+        <!-- INTRO -->
+        <section class="screen active" id="screen1">
+
+            <div class="glow-circle"></div>
+
+            <div class="content">
+
+                <div class="big-emoji floating">
+                    💌
+                </div>
+
+                <p class="small-title">HEY, YOU...</p>
+
+                <h1>
+                    I made something
+                    <span>special</span> for you.
+                </h1>
+
+                <p class="subtitle">
+                    And before you ask...
+                    yes, I really made an entire website for this. 😭
+                </p>
+
+                <button class="main-btn" onclick="nextScreen(2)">
+                    Open My Little Surprise
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUSPENSE -->
+        <section class="screen" id="screen2">
+
+            <div class="content">
+
+                <div class="big-emoji floating">
+                    👀
+                </div>
+
+                <p class="small-title">WAIT...</p>
+
+                <h1 id="typingText"></h1>
+
+                <p class="subtitle fade-delay">
+                    Don't worry. There's no exam here. 😂
+                </p>
+
+                <button class="main-btn" onclick="nextScreen(3)">
+                    Continue
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONNECTION -->
+        <section class="screen" id="screen3">
+
+            <div class="content">
+
+                <p class="small-title">SOMETHING I REALIZED</p>
+
+                <h1>
+                    Somewhere between
+                    <span>random conversations...</span>
+                </h1>
+
+                <div class="memory-grid">
+
+                    <div class="memory">
+                        <span>💬</span>
+                        <p>Random Talks</p>
+                    </div>
+
+                    <div class="memory">
+                        <span>😂</span>
+                        <p>Stupid Jokes</p>
+                    </div>
+
+                    <div class="memory">
+                        <span>✨</span>
+                        <p>Good Vibes</p>
+                    </div>
+
+                    <div class="memory">
+                        <span>🌙</span>
+                        <p>Late Chats</p>
+                    </div>
+
+                </div>
+
+                <p class="subtitle">
+                    You somehow became someone
+                    I genuinely enjoy talking to.
+                </p>
+
+                <button class="main-btn" onclick="nextScreen(4)">
+                    There's More...
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUILD UP -->
+        <section class="screen" id="screen4">
+
+            <div class="content">
+
+                <div class="big-emoji floating">
+                    🥹
+                </div>
+
+                <p class="small-title">OKAY...</p>
+
+                <h1>
+                    I don't know how to say this
+                    <span>normally.</span>
+                </h1>
+
+                <p class="subtitle">
+                    So obviously...
+                </p>
+
+                <div class="dramatic-text">
+                    I made a whole website. 😭
+                </div>
+
+                <button class="main-btn" onclick="nextScreen(5)">
+                    Ask The Question
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROPOSAL -->
+        <section class="screen proposal" id="screen5">
+
+            <div class="proposal-card">
+
+                <div class="heart-ring">
+                    💗
+                </div>
+
+                <p class="small-title">
+                    ONE LITTLE QUESTION
+                </p>
+
+                <h1>
+                    I really like
+                    <span>you.</span>
+                </h1>
+
+                <div class="divider"></div>
+
+                <p class="question">
+                    Would you like to give us
+                    a chance to know each other
+                    a little more?
+                </p>
+
+                <p class="soft-text">
+                    No pressure. Take your time.
+                    I just wanted to be honest with you. 🤍
+                </p>
+
+                <div class="answer-buttons">
+
+                    <button class="yes-btn" onclick="sayYes()">
+                        Yes 💗
+                    </button>
+
+                    <button class="think-btn" onclick="showThink()">
+                        Let me think 👀
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- THINK -->
+        <section class="screen" id="screen6">
+
+            <div class="content">
+
+                <div class="big-emoji floating">
+                    🌸
+                </div>
+
+                <h1>
+                    That's completely
+                    <span>okay.</span>
+                </h1>
+
+                <p class="subtitle">
+                    You don't have to answer immediately.
+                </p>
+
+                <p class="subtitle">
+                    Take your time. Whatever you decide,
+                    I'll respect it. 🤝
+                </p>
+
+                <button class="main-btn" onclick="nextScreen(5)">
+                    Go Back
+                    <span>←</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- YES -->
+        <section class="screen celebration" id="screen7">
+
+            <div class="celebration-content">
+
+                <div class="celebration-emoji">
+                    🥹💗✨
+                </div>
+
+                <p class="small-title">
+                    WAIT...
+                </p>
+
+                <h1>
+                    YOU SAID YES! 😭
+                </h1>
+
+                <div class="big-message">
+                    That's honestly
+                    <span>amazing.</span>
+                </div>
+
+                <p class="subtitle">
+                    Let's take it one step at a time,
+                    keep things genuine,
+                    and make some beautiful memories. ✨
+                </p>
+
+                <div class="status">
+                    <span>💗</span>
+                    Something Beautiful Begins
+                    <span>💗</span>
+                </div>
+
+                <button class="restart-btn" onclick="restart()">
+                    Replay ✨
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Confetti -->
+    <div id="confetti"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
